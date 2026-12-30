@@ -1,0 +1,9 @@
+{
+  "name": "GOLD COIN",
+  "short_name": "GOLD COIN",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [{"src":"./logo-circle.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
