@@ -7,6 +7,7 @@ http.createServer((req,res)=>{
   if(name.includes('/')||name.startsWith('.')||hidden.has(name)||!type){res.writeHead(404);return res.end('Not found')}
   fs.readFile(path.join(__dirname,name),(err,data)=>{
     if(err){res.writeHead(404);return res.end('Not found')}
+    if(name==='index.html'){const s=data.toString(),i=s.lastIndexOf('</body>');data=s.slice(0,i)+'<script src="./gold-admin.js"></script>'+s.slice(i)}
     res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});res.end(data);
   });
 }).listen(process.env.PORT||3000,'0.0.0.0');
